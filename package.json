@@ -1,0 +1,13 @@
+{
+  "name": "enrolldesk-registration-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Online application/registration form in PHP 8.2, hosted on Vercel via PHP-WASM.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@php-wasm/node": "3.1.73",
+    "@php-wasm/universal": "3.1.73"
+  }
+}

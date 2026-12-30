@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: enrolldesk-registration-portal
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /index.php
