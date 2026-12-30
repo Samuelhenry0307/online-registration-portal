@@ -40,7 +40,11 @@
       return setGroupStatus("dob_day", valid ? "" : "Select a valid date of birth.");
     }
     function checkGender() {
-      return setFieldStatus("gender", $("#gender").val() ? "" : "Please select your gender.");
+      var selected = $('input[name="gender"]:checked').val();
+      var $group = $("#gender");
+      $group.toggleClass("field-invalid", !selected);
+      $group.closest(".ed-field").find(".ed-err-hint").text(selected ? "" : "Please select your gender.");
+      return Boolean(selected);
     }
     function checkNationality() {
       return setFieldStatus("nationality", $.trim($("#nationality").val()).length >= 2 ? "" : "Nationality is required.");
@@ -64,7 +68,7 @@
 
     $("#full_name").on("blur input", checkFullName);
     $("#dob_day, #dob_month, #dob_year").on("change", checkDob);
-    $("#gender").on("change", checkGender);
+    $('input[name="gender"]').on("change", checkGender);
     $("#nationality").on("blur input", checkNationality);
     $("#email").on("blur input", checkEmail);
     $("#phone").on("blur input", checkPhone);

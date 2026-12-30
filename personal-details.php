@@ -134,16 +134,18 @@ function ed_err(array $e, string $k): string {
               <?= ed_err($errors, 'dob') ?>
             </div>
 
-            <div class="ed-field">
-              <label for="gender">Gender <span class="ed-req">*</span></label>
-              <select id="gender" name="gender">
-                <option value="">Select gender</option>
+            <fieldset class="ed-field ed-radio-field">
+              <legend>Gender <span class="ed-req">*</span></legend>
+              <div class="ed-radio-row" id="gender">
                 <?php foreach (['Male', 'Female', 'Other'] as $g): ?>
-                  <option value="<?= $g ?>" <?= ed_old($values, 'gender') === $g ? 'selected' : '' ?>><?= $g ?></option>
+                  <label class="ed-radio-option">
+                    <input type="radio" name="gender" value="<?= $g ?>" <?= ed_old($values, 'gender') === $g ? 'checked' : '' ?>>
+                    <span><?= $g ?></span>
+                  </label>
                 <?php endforeach; ?>
-              </select>
+              </div>
               <?= ed_err($errors, 'gender') ?>
-            </div>
+            </fieldset>
 
             <div class="ed-field">
               <label for="nationality">Nationality <span class="ed-req">*</span></label>

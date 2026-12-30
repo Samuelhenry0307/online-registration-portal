@@ -96,6 +96,17 @@ button, input, select, textarea { font: inherit; }
 .ed-err-hint { color: var(--err); font-size: 0.78rem; margin-top: 4px; min-height: 1em; }
 .ed-counter { color: var(--mute); font-size: 0.75rem; text-align: right; }
 .ed-dob-row { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 10px; }
+.ed-radio-field { border: 0; min-width: 0; }
+.ed-radio-field legend { font-weight: 600; font-size: 0.86rem; margin-bottom: 6px; }
+.ed-radio-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.ed-radio-option {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  cursor: pointer; font-weight: 500; transition: 0.15s ease;
+}
+.ed-radio-option:hover { border-color: var(--violet); background: var(--violet-soft); }
+.ed-radio-option input { width: 16px; height: 16px; accent-color: var(--violet); }
+.ed-radio-row.field-invalid .ed-radio-option { border-color: var(--err); }
 
 .ed-dropzone {
   position: relative; padding: 26px 18px; border: 2px dashed #c4b5fd; border-radius: 12px;
