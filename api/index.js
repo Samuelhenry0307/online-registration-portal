@@ -12,7 +12,8 @@ const fs = require("node:fs/promises");
 const { PHP, PHPRequestHandler } = require("@php-wasm/universal");
 const { loadNodeRuntime } = require("@php-wasm/node");
 
-const ROOT = path.resolve(__dirname, "..");
+// On Vercel, process.cwd() is the project root; locally fall back to __dirname/..
+const ROOT = process.env.VERCEL ? process.cwd() : path.resolve(__dirname, "..");
 const DOC_ROOT = "/var/www/html";
 
 const PROJECT_FILES = [
